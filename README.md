@@ -30,3 +30,8 @@ nginx 1.30.7
 
 7: Now you can get rid of unneeded services this can be done by running (sudo ss -tulnp) to see what is actively listening and disable unneeded services like apache, cups, etc. (sudo systemctl disable --now NAMEOFSERVICE)
 
+
+
+
+
+WIP
