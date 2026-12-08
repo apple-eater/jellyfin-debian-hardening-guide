@@ -1,9 +1,13 @@
-##VERSIONS USED
+## VERSIONS USED
 
 Debian 13
+
 Jellyfin.Server 12.2.0.0
+
 Docker Engine Community Version 29.10.1
+
 nginx 1.30.7
+
 
 ## What is Needed?
 - Debian installation (I would recommend a headless installation)
