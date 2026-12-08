@@ -11,7 +11,7 @@ nginx 1.30.7
 - Port forwarding abilities (Not on a CGNAT)
 - A good couple hours to dedicate towards deployment.
 
-##System Hardening
+## System Hardening
 1: You'll want to enable automatic updates by installing the unattended-upgrades package. (https://packages.debian.org/stable/unattended-upgrades?pow_referer=https%3A%2F%2Fduckduckgo.com%2F)
 
 2: Use a standard non root account and just use sudo when required.
