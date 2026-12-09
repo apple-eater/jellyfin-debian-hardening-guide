@@ -1,3 +1,11 @@
+### Please use the documentation along with this guide, as without properly reading I spent way too much time trying to fix simple issues that could have been avoided if I had just review the documentation properly.
+
+https://jellyfin.org/docs/
+https://docs.docker.com/
+https://nginx.org/en/docs/
+https://www.debian.org/doc/
+
+
 ## VERSIONS USED
 
 Debian 13
@@ -7,7 +15,6 @@ Jellyfin.Server 12.2.0.0
 Docker Engine Community Version 29.10.1
 
 nginx 1.30.7
-
 
 ## What is Needed?
 - Debian installation (I would recommend a headless installation)
@@ -70,7 +77,7 @@ services:
     depends_on: [jellyfin]
     networks: [proxy]
 ```
-4: Make sure to not use (network_mode host) ot (privileged: true) on your docker-compose.yml if you intend on having anything more than just local access.
+4: Make sure to not use (network_mode host) to (privileged: true) on your docker-compose.yml if you intend on having anything more than just local access.
 
 ##Jellyfin Config
 
@@ -81,3 +88,4 @@ services:
 - Disable remote connections for all non-admin accounts.
 - Disable the ability to delete media from all non-admin accounts.
   
+2: Again from the dashboard go to Networking 
