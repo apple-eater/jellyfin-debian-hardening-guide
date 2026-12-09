@@ -6,7 +6,7 @@
 - https://www.debian.org/doc/
 
 
-## VERSIONS USED
+## Versions Used
 
 Debian 13
 
