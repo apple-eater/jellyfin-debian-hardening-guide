@@ -79,7 +79,7 @@ services:
 ```
 4: Make sure to not use (network_mode host) to (privileged: true) on your docker-compose.yml if you intend on having anything more than just local access.
 
-##Jellyfin Config
+## Jellyfin Config
 
 1: Inside of the Jellyfin dashboard go to the Users tab and make sure to do the following.
 - Make a new user for yourself without admin permissions.
@@ -88,4 +88,13 @@ services:
 - Disable remote connections for all non-admin accounts.
 - Disable the ability to delete media from all non-admin accounts.
   
-2: Again from the dashboard go to Networking 
+2: Again from the dashboard go to the Networking tab.
+- Make sure that HTTPS is disabled.
+- Make sure to allow remote connections. (You want this off for users but on here)
+- Under known proxies type "nginx". Make restart Jellyfin after changing this setting. (docker compose restart jellyfin)
+- The Base URL should be blank.
+
+## DNS / Cloudflare
+- I used Cloudflare to do this project so be going based on that but there are other alternatives but I imagine they are somewhat similair.
+
+
