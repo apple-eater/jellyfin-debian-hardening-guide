@@ -24,7 +24,7 @@ nginx 1.30.7
 
 4: There are many good drop in files to use for ssh hardening and I'd recommend this one (https://github.com/hewcarroll/ssh-hardening)
 
-5: For your firewall you want to deny incoming (sudo ufw default deny incoming) and allow outgoing (sudo ufw default allow outgoing) and for ssh to work you'll need to allow your main LAN through (sudo ufw allow from 192.168.10.0/24 to any port 22 proto tcp)
+5: For your firewall you want to deny incoming ```sudo ufw default deny incoming``` and allow outgoing ```sudo ufw default allow outgoing``` and for ssh to work you'll need to allow your main LAN through (sudo ufw allow from 192.168.10.0/24 to any port 22 proto tcp)
 
 6: It is also good to make sure your system time is correct. (https://en.linuxportal.info/tutorials/system-management/how-to-set-and-keep-the-exact-time-in-sync-on-your-debian-computer-using-systemd-timesyncd)
 
