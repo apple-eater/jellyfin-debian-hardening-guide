@@ -30,10 +30,16 @@ nginx 1.30.7
 
 7: Now you can get rid of unneeded services this can be done by running (sudo ss -tulnp) to see what is actively listening and disable unneeded services like apache, cups, etc. (sudo systemctl disable --now NAMEOFSERVICE)
 
+## Storage
 
+1: You'll need to configure auto mounting, this is done by editing your /etc/fstab file (here is a simple guide I've used in the past. https://ostechnix.com/mount-a-drive-permanently-in-linux-using-fstab/)
 
+2: You'll now need to change your permissions for the directory that you made for your media. (sudo chown -R USER:USER /LOCATION/MEDIA) and (sudo chmod -R u+rwX,go+rX /LOCATION/MEDIA) Make sure to replace USER and /LOCATION/MEDIA with the values you used.
 
+## Docker
 
+1: You'll want to add your user to the docker group. (sudo groupadd docker) and (sudo usermod -aG docker USER)
 
+2: Docker by default doesn't have a limit on logs so you'll need to set a cap, this guide is what I used. (https://linuxiac.com/reducing-docker-logs-file-size/)
 
-## W.I.P.
+3: 
