@@ -70,4 +70,14 @@ services:
     depends_on: [jellyfin]
     networks: [proxy]
 ```
+4: Make sure to not use (network_mode host) ot (privileged: true) on your docker-compose.yml if you intend on having anything more than just local access.
 
+##Jellyfin Config
+
+1: Inside of the Jellyfin dashboard go to the Users tab and make sure to do the following.
+- Make a new user for yourself without admin permissions.
+- You can hide each user on the login screen but you should really only do this for admin accounts.
+- Set up failed login attempts to like 3-5 and maximum users sessions to 1.
+- Disable remote connections for all non-admin accounts.
+- Disable the ability to delete media from all non-admin accounts.
+  
