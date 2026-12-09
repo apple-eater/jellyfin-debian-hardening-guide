@@ -1,4 +1,4 @@
-### Please use the documentation along with this guide, as without properly reading I spent way too much time trying to fix simple issues that could have been avoided if I had just review the documentation properly.
+### Please use the documentation along with this guide, as without properly reading I spent way too much time trying to fix simple issues that could have been avoided if I had just reviewed the documentation properly.
 
 - https://jellyfin.org/docs/
 - https://docs.docker.com/
