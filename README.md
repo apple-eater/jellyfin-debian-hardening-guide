@@ -43,7 +43,7 @@ nginx 1.30.7
 2: Docker by default doesn't have a limit on logs so you'll need to set a cap, this guide is what I used. (https://linuxiac.com/reducing-docker-logs-file-size/)
 
 3: Now you need to edit your docker-compose.yml file mine looks like this below but you don't need to worry about that local port I just set it up so it works over the network and the nginx part will be done later. Heres a good guide to use (https://gearsifttech.com/2026/11/12/jellyfin-docker-setup-compose-file/)
-
+```
 services:
   jellyfin:
     image: jellyfin/jellyfin:latest
@@ -56,5 +56,5 @@ services:
     ports:
       - "127.0.0.1:8096:8096"
     networks: [proxy]
-
+```
 
