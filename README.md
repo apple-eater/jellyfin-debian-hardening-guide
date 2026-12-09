@@ -24,7 +24,7 @@ nginx 1.30.7
 
 4: There are many good drop in files to use for ssh hardening and I'd recommend this one (https://github.com/hewcarroll/ssh-hardening)
 
-5: For your firewall you want to deny incoming ```sudo ufw default deny incoming``` and allow outgoing ```sudo ufw default allow outgoing``` and for ssh to work you'll need to allow your main LAN through (sudo ufw allow from 192.168.10.0/24 to any port 22 proto tcp)
+5: For your firewall you want to deny incoming (sudo ufw default deny incoming) and allow outgoing (sudo ufw default allow outgoing) and for ssh to work you'll need to allow your main LAN through (sudo ufw allow from 192.168.10.0/24 to any port 22 proto tcp)
 
 6: It is also good to make sure your system time is correct. (https://en.linuxportal.info/tutorials/system-management/how-to-set-and-keep-the-exact-time-in-sync-on-your-debian-computer-using-systemd-timesyncd)
 
@@ -42,7 +42,7 @@ nginx 1.30.7
 
 2: Docker by default doesn't have a limit on logs so you'll need to set a cap, this guide is what I used. (https://linuxiac.com/reducing-docker-logs-file-size/)
 
-3: Now you need to edit your docker-compose.yml file mine looks like this below but you don't need to worry about that local port I just set it up so it works over the network and the nginx part will be done later. Heres a good guide to use (https://gearsifttech.com/2026/11/12/jellyfin-docker-setup-compose-file/)
+3: Now you need to edit your docker-compose.yml file mine looks like this below but you don't need to worry about that local port I just set it up so I can ssh into it over the network. Here is a good guide if you have different needs. (https://gearsifttech.com/2026/11/12/jellyfin-docker-setup-compose-file/)
 ```
 services:
   jellyfin:
@@ -54,7 +54,20 @@ services:
       - ./config:/config
       - ./cache:/cache
     ports:
-      - "127.0.0.1:8096:8096"
+      - "127.0.0.1:8096:8096"   # admin via: ssh -L 8096:localhost:8096 nas
+    networks: [proxy]
+
+  nginx:
+    image: nginx:stable
+    container_name: nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./certbot/etc:/etc/letsencrypt:ro
+    depends_on: [jellyfin]
     networks: [proxy]
 ```
 
