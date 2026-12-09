@@ -95,6 +95,9 @@ services:
 - The Base URL should be blank.
 
 ## DNS / Cloudflare
-- I used Cloudflare to do this project so be going based on that but there are other alternatives but I imagine they are somewhat similair.
+- I used Cloudflare to do this project so be going based on that but there are other alternatives but I imagine they are somewhat similar.
+- Inside of Cloudflare make a record 
+
+## W. I. P.
 
 
