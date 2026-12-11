@@ -115,7 +115,8 @@ services:
 - I used fail2ban and a security scanner for my server. (https://github.com/fail2ban/fail2ban and https://github.com/CISOfy/lynis)
 - fail2ban will prevent brute force attacks and can be setup with a simple config located under /etc/fail2ban/jail.d/sshd.local I'll one below but I suggest looking at the Github page for it.
 
-``` [sshd]
+```
+[sshd]
 enabled  = true
 backend  = systemd
 maxretry = 4
