@@ -131,3 +131,10 @@ action   = iptables-allports[name=jellyfin, chain=DOCKER-USER]
 ```
 - Make sure to change the log path, max retries, fintime, and bantime. Also, if you decided to set up ssh you should set up fail2ban for that as well.
 
+1: As for Lynis scanner install it with (sudo apt install lynis) and run it with (sudo lynis audit system)
+ - Make sure to go through it's output as it can find a bunch of security issues on your system (Although some stuff is a bit overkill).
+
+2: As for a final thing to set up, I would recommend setting up system backups in case something ever goes wrong with your server.
+
+- Hopefully this guide is helpful to someone and I apologize for anything that isn't clear or is incorrect as this was the first time I've done more than just setting up port forwarding. Good luck with your server setup and make sure to keep everything updated!
+ 
