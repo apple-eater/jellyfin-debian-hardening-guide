@@ -4,6 +4,7 @@
 - https://docs.docker.com/
 - https://nginx.org/en/docs/
 - https://www.debian.org/doc/
+- https://eff-certbot.readthedocs.io/en/stable/
 
 
 ## Versions Used
@@ -23,6 +24,9 @@ nginx 1.30.7
 - A good couple hours to dedicate towards deployment.
 
 ## System Hardening
+
+- Make sure you set your server up on a static IP address before doing anything that needs an IP adress in the config, etc.
+
 1: You'll want to enable automatic updates by installing the unattended-upgrades package. (https://packages.debian.org/stable/unattended-upgrades?pow_referer=https%3A%2F%2Fduckduckgo.com%2F)
 
 2: Use a standard non root account and just use sudo when required.
@@ -85,19 +89,38 @@ services:
 - Make a new user for yourself without admin permissions.
 - You can hide each user on the login screen but you should really only do this for admin accounts.
 - Set up failed login attempts to like 3-5 and maximum users sessions to 1.
-- Disable remote connections for all non-admin accounts.
 - Disable the ability to delete media from all non-admin accounts.
   
 2: Again from the dashboard go to the Networking tab.
 - Make sure that HTTPS is disabled.
-- Make sure to allow remote connections. (You want this off for users but on here)
+- Make sure to allow remote connections.
 - Under known proxies type "nginx". Make restart Jellyfin after changing this setting. (docker compose restart jellyfin)
 - The Base URL should be blank.
 
-## DNS / Cloudflare
+## DNS / Cloudflare / nginx
+
+1: Create a record.
 - I used Cloudflare to do this project so be going based on that but there are other alternatives but I imagine they are somewhat similar.
-- Inside of Cloudflare make a record 
+- Inside of Cloudflare make a type A record and set the IP to your public facing IP (this can be found by running "ip addr" in your terminal or just by looking up "what's my ip?). Make sure to set the proxy status to "Proxied" which is better for security.
+  
+2: In Cloudflare you'll need to create an API token with DNS write permission.
+- You'll need to get certificates working and encrypted I suggest following this guide as it explains it better than I could. It also shows you how to set up nginx with a proper config. (https://github.com/kofismartgh/certbot-cloudflare-dns-guide)
 
-## W. I. P.
+## Networking
+- For your server I'd recommend separating it and putting it on a separate VLAN. (This is very router/switch dependent so it's best to search for a guide based on your router/switch.)
+- You will also need to set up port forwarding for your server on port 443 and if you haven't already make sure your server is on a static IP. 
 
+## Fail2ban & Lynis Scanner
+
+- I used fail2ban and a security scanner for my server. (https://github.com/fail2ban/fail2ban and https://github.com/CISOfy/lynis)
+- fail2ban will prevent brute force attacks and can be setup with a simple config located under /etc/fail2ban/jail.d/sshd.local I'll one below but I suggest looking at the Github page for it.
+
+``` [sshd]
+enabled  = true
+backend  = systemd
+maxretry = 4
+findtime = 10m
+bantime  = 1h
+ignoreip = 127.0.0.1/8 192.168.10.0/24
+```
 
