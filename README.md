@@ -122,12 +122,12 @@ backend  = auto
 filter   = jellyfin
 port     = 80,443
 protocol = tcp
-logpath  = /home/youruser/jellyfin-stack/jellyfin/config/log/log_*.log
-maxretry = 5
-findtime = 10m
-bantime  = 1h
+logpath  = /home/USER/LOCATION/jellyfin/config/log/log_*.log
+maxretry = #
+findtime = #m
+bantime  = #h
 ignoreip = 127.0.0.1/8 192.168.10.0/24 172.30.0.0/24
 action   = iptables-allports[name=jellyfin, chain=DOCKER-USER]
 ```
-- Also, if you decided to set up ssh you should set up fail2ban for that as well.
+- Make sure to change the log path, max retries, fintime, and bantime. Also, if you decided to set up ssh you should set up fail2ban for that as well.
 
