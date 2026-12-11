@@ -113,15 +113,21 @@ services:
 ## Fail2ban & Lynis Scanner
 
 - I used fail2ban and a security scanner for my server. (https://github.com/fail2ban/fail2ban and https://github.com/CISOfy/lynis)
-- fail2ban will prevent brute force attacks and can be setup with a simple config located under /etc/fail2ban/jail.d/sshd.local I'll one below but I suggest looking at the Github page for it.
+- fail2ban will prevent brute force attacks and can be setup with a simple config located under /etc/fail2ban/jail.d/jellyfin.local I'll one below but I suggest looking at the Github page for it.
 
 ```
-[sshd]
+[jellyfin]
 enabled  = true
-backend  = systemd
-maxretry = 4
+backend  = auto
+filter   = jellyfin
+port     = 80,443
+protocol = tcp
+logpath  = /home/youruser/jellyfin-stack/jellyfin/config/log/log_*.log
+maxretry = 5
 findtime = 10m
 bantime  = 1h
-ignoreip = 127.0.0.1/8 192.168.10.0/24
+ignoreip = 127.0.0.1/8 192.168.10.0/24 172.30.0.0/24
+action   = iptables-allports[name=jellyfin, chain=DOCKER-USER]
 ```
+- Also, if you decided to set up ssh you should set up fail2ban for that as well.
 
